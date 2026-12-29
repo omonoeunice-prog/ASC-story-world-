@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASC Story World</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#17102d;color:#fff5df;font-family:Georgia,serif}
+header{text-align:center;padding:45px 18px;background:linear-gradient(135deg,#28144c,#100b20);border-bottom:2px solid #d6ad55}
+.logo{font-size:42px;color:#e8c36b;font-weight:bold;letter-spacing:5px}
+header h1{font-size:27px;margin:12px 0}
+header p{color:#e8c36b;font-style:italic}
+nav{padding:15px;text-align:center;background:#21153b}
+nav a{color:#f2d58c;text-decoration:none;margin:10px;font-size:15px}
+main{max-width:950px;margin:auto;padding:25px 18px}
+h2{color:#e8c36b}
+.welcome{text-align:center;padding:25px 10px}
+.welcome p{line-height:1.7}
+.search{width:100%;padding:14px;border:1px solid #d6ad55;border-radius:8px;background:#fff8e9;font-size:16px}
+.filters{text-align:center;margin:18px 0}
+.filters button{background:#352052;color:#f5d98e;border:1px solid #c69b4d;border-radius:20px;padding:9px 15px;margin:5px;cursor:pointer}
+.filters button:hover{background:#67458c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#291c43;border:1px solid #94703c;border-radius:12px;padding:20px}
+.card h3{color:#f0cd7d}
+.genre{color:#cdb8e8;font-size:13px}
+.card p{line-height:1.5}
+footer{text-align:center;padding:25px;color:#d9bd7b;border-top:1px solid #72552e;margin-top:35px}
+.snow{position:fixed;top:-15px;color:white;pointer-events:none;animation:fall 9s linear infinite;z-index:5}
+@keyframes fall{to{transform:translateY(110vh)}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ASC</div>
+<h1>Welcome to ASC Story World</h1>
+<p>Every story has a world. Every world has a story.</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#library">Story Library</a>
+<a href="#about">About ASC</a>
+</nav>
+
+<main>
+<section class="welcome" id="home">
+<h2>Step Into A World Of Stories ✨</h2>
+<p>Discover exciting adventures, fantasy worlds, friendship, mystery and many more stories. There is always another world waiting to be explored.</p>
+</section>
+
+<section id="library">
+<h2>📚 Explore Our Story Library</h2>
+<input class="search" id="search" placeholder="Search for a story or genre..." oninput="filterStories()">
+
+<div class="filters">
+<button onclick="chooseGenre('All')">All Stories</button>
+<button onclick="chooseGenre('Fantasy')">Fantasy</button>
+<button onclick="chooseGenre('Friendship')">Friendship</button>
+<button onclick="chooseGenre('Adventure')">Adventure</button>
+<button onclick="chooseGenre('Mystery')">Mystery</button>
+</div>
+
+<div class="grid" id="stories">
+<div class="card">
+<h3>Our Story Library Is Coming Soon</h3>
+<p>New stories and exciting chapters will be published here. Please visit again!</p>
+</div>
+</div>
+</section>
+
+<section id="about">
+<h2>About ASC Story World</h2>
+<p>ASC means Amazing Story Collections. A home for imagination, creativity and unforgettable stories.</p>
+</section>
+</main>
+
+<footer>
+<p>© 2026 Amazing Story Collections</p>
+<p>ASC Story World 💜</p>
+</footer>
+
+<script>
+let selectedGenre="All";
+
+function chooseGenre(genre){
+selectedGenre=genre;
+filterStories();
+}
+
+function filterStories(){
+const query=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".card").forEach(card=>{
+const text=card.innerText.toLowerCase();
+const matchesSearch=text.includes(query);
+const matchesGenre=selectedGenre==="All"||text.includes(selectedGenre.toLowerCase());
+card.style.display=matchesSearch&&matchesGenre?"block":"none";
+});
+}
+
+for(let i=0;i<18;i++){
+let snow=document.createElement("div");
+snow.className="snow";
+snow.textContent="❄";
+snow.style.left=Math.random()*100+"%";
+snow.style.animationDelay=Math.random()*8+"s";
+snow.style.fontSize=(10+Math.random()*15)+"px";
+document.body.appendChild(snow);
+}
+</script>
+</body>
+</html>
